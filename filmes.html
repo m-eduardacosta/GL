@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filmes - Sapphic</title>
+    <link rel="stylesheet" href="filmes.css">
+     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+<body>
+<header>
+    <a href="index.html"><h1 class="logo">Sapphic</h1></a>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="navegue por idioma.html">Navegue Por Idioma</a>
+        <a href="filmes.html">Filmes</a>
+        <a href="series.html">Séries</a>
+        <a href="bombando.html">Bombando</a>
+    </nav>
+   <div class="icons-elements">
+        <div class="box-search" id="box-search">
+            <div class="icon-search" id="btn-search">
+                <ion-icon name="search-outline"></ion-icon>
+            </div>
+            <div class="input-buscar">
+                <input type="text" placeholder="Pesquisar..." />
+            </div>
+            <div class="icon-close" id="btn-close">
+                <ion-icon name="close-outline"></ion-icon>
+            </div>
+        </div>
+    </div>
+</header>
+
+<main>
+    <h2>Catálogo de Filmes</h2>
+    <div class="catalogo">
+        <img src="./image/Carol_(filme).jpg" alt="Filme 1" height="250" width="180">
+        <img src="./image/a-criada.jpeg" alt="Filme 2" height="250" width="180">
+    </div>
+</main>
+<footer>
+        <p>&#169; 2025 Sapphic - Todos os direitos reservados</p>
+    </footer>
+    <script>
+        
+document.addEventListener("DOMContentLoaded", () => {
+    const boxSearch = document.getElementById("box-search");
+    const btnSearch = document.getElementById("btn-search");
+    const btnClose = document.getElementById("btn-close");
+
+    btnSearch.addEventListener("click", () => {
+        boxSearch.classList.add("open");
+        boxSearch.querySelector("input").focus();
+    });
+
+    btnClose.addEventListener("click", () => {
+        boxSearch.classList.remove("open");
+        boxSearch.querySelector("input").value = "";
+    });
+});
+
+    </script>
+</body>
+ 
+</html>

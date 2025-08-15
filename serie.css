@@ -1,0 +1,291 @@
+/* Fonte e reset básico */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #141414;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* Header estilo Netflix */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 50px;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent) ;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+header .logo {
+    font-size: 1.8rem;
+    font-weight: bold;
+    color: #E50914; /* vermelho Netflix */
+    cursor: pointer;
+}
+
+.icons-elements {
+    font-size: 25px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 20px;
+    align-items: center;
+}
+
+.box-search {
+    width: 40px;
+    height: 40px;
+    overflow: hidden;
+    display: inline-flex;
+    justify-content: space-between;
+    border-radius: 50px;
+    position: relative;
+    transition: 0.5s;
+    background-color: transparent;
+    border: 1px solid transparent;
+}
+
+.box-search.open {
+    width: 300px; /* tamanho expandido */
+    border: 1px solid #aaa;
+    background-color: rgba(0, 0, 0, 0.8);
+}
+
+.box-search .icon-search, 
+.box-search .icon-close {
+    display: flex;
+    min-width: 35px;
+    height: 35px;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    color: white;
+}
+
+.box-search .input-buscar {
+    position: absolute;
+    left: 45px;
+    width: calc(100% - 80px);
+    height: 100%;
+    line-height: 39px;
+}
+
+.box-search .input-buscar input {
+    border: none;
+    outline: none;
+    font-size: 15px;
+    background: none;
+    color: white;
+    width: 100%;
+}
+
+.icon-search:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 50%;
+}
+
+a {
+    text-decoration: none;
+}
+
+.logo {
+    font-family: 'Playfair', serif;
+}
+
+header nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 0.95rem;
+    transition: color 0.3s;
+}
+
+header nav a:hover {
+    color: #E50914;
+}
+
+.icons ion-icon {
+    font-size: 1.5rem;
+    margin-left: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.icons ion-icon:hover {
+    transform: scale(1.1);
+}
+
+/* Banner Carrossel */
+.banner {
+    position: relative;
+    height: 80vh;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 0 50px;
+    color: white;
+    transition: background-image 1s ease-in-out;
+}
+
+.banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 10%, transparent 90%);
+}
+
+.banner-content {
+    position: relative;
+    max-width: 500px;
+    z-index: 2;
+}
+
+.banner-content h2 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.banner-content p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.banner-content button {
+    background-color: #e50914;
+    border: none;
+    padding: 12px 12px;
+    color: white;
+    font-size: 1rem;
+    border-radius: 1px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.banner-content button:hover {
+    background-color: #f40612;
+}
+
+/* Botões de navegação */
+.banner-controls {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    transform: translateY(-50%);
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px; /* evita que encoste nas bordas */
+    z-index: 3;
+    pointer-events: none; /* evita que bloqueie cliques no banner */
+}
+
+.banner-controls span {
+    font-size: 2rem; /* maior para desktop */
+    cursor: pointer;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 10px;
+    border-radius: 50%;
+    user-select: none;
+    pointer-events: all; /* reativa clique só nos botões */
+    transition: background 0.3s ease;
+}
+
+.banner-controls span:hover {
+    background: rgba(0, 0, 0, 0.7);
+}
+
+/* Ajuste para mobile */
+@media (max-width: 768px) {
+    .banner-controls span {
+        font-size: 1.5rem;
+        padding: 8px;
+    }
+}
+
+
+/* Título e filtro */
+main {
+    padding: 20px 50px;
+}
+
+main h2 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+}
+
+label, select {
+    font-size: 0.95rem;
+    margin-bottom: 15px;
+}
+
+select {
+    padding: 5px;
+    border-radius: 4px;
+    border: none;
+    outline: none;
+}
+
+/* Estilo do seletor */
+select {
+    background-color: #141414;
+    color: #fff;
+    border: 1px solid #333;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 4px;
+    cursor: pointer;
+    outline: none;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+select:hover,
+select:focus {
+    border-color: #e50914;
+    box-shadow: 0 0 10px rgba(229, 9, 20, 0.5);
+}
+
+/* Opções dentro do select */
+option {
+    background-color: #141414;
+    color: #fff;
+}
+
+/* Catálogo estilo grade Netflix */
+.catalogo {
+    display: flex;
+    overflow-x: auto;
+    gap: 10px;
+    padding: 0 40px 20px;
+    scroll-behavior: smooth;
+}
+
+.catalogo::-webkit-scrollbar {
+    display: none; /* Esconde a barra de rolagem */
+}
+
+.catalogo img {
+    border-radius: 4px;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    max-width: 180px;
+}
+
+.catalogo img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px rgba(229, 9, 20, 0.5);
+}
+
+/* Footer */
+footer {
+    background: rgba(0, 0, 0, 0.95);
+    text-align: center;
+    padding: 20px;
+    font-size: 0.85rem;
+    color: #bbb;
+    margin-top: 40px;
+}

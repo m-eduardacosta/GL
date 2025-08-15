@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Séries - Sapphic</title>
+    <link rel="stylesheet" href="serie.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&family=Playfair:ital,wght@0,400;1,700&display=swap" rel="stylesheet">
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</head>
+</head>
+<body>
+<header>
+    <a href="index.html"><h1 class="logo">Sapphic</h1></a>
+    <nav>
+        <a href="index.html">Início</a>
+        <a href="navegue por idioma.html">Navegue Por Idioma</a>
+        <a href="filmes.html">Filmes</a>
+        <a href="series.html">Séries</a>
+        <a href="bombando.html">Bombando</a>
+    </nav>
+    <div class="icons-elements">
+        <div class="box-search" id="box-search">
+            <div class="icon-search" id="btn-search">
+                <ion-icon name="search-outline"></ion-icon>
+            </div>
+            <div class="input-buscar">
+                <input type="text" placeholder="Pesquisar..." />
+            </div>
+            <div class="icon-close" id="btn-close">
+                <ion-icon name="close-outline"></ion-icon>
+            </div>
+        </div>
+    </div> 
+</header>
+<!-- Banner Dinâmico -->
+<section class="banner">
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+        <h2 id="banner-title"></h2>
+        <p id="banner-desc"></p>
+        <button id="banner-btn">Assistir agora</button>
+    </div>
+
+    <!-- Controles -->
+    <div class="banner-controls">
+        <span id="prev">&#10094;</span>
+        <span id="next">&#10095;</span>
+    </div>
+</section>
+
+<main>
+    <h2>Catálogo de Séries</h2>
+    <label for="series">Filtrar por gênero:</label>
+    <select name="series" id="series">
+        <option value="GN">Todos</option>
+        <option value="AC">Ação</option>
+        <option value="CM">Comédia</option>
+        <option value="DR">Drama</option>
+        <option value="RO">Romance</option>
+    </select>
+
+    <div class="catalogo">
+        <img src="./image/tsou.jpg" alt="The Secret of Us" height="250" width="180">
+        <img src="./image/pluto.jpg" alt="Pluto" height="250" width="180">
+        <img src="image/harmony secret.jpg" alt="Harmony Secret" height="250" width="180">
+        <img src="image/denied love.jpeg" alt="Denied Love" height="250" width="180">
+        <img src="image/ONLY YOU.jpg" alt="Only You" height="250" width="180">
+        <img src="./image/23,5.jpg" alt="23.5" height="250" width="180">
+            <img src="./image/affair.jpg" alt="Affair">
+            <img src="./image/apple my love.jpg" alt="Apple My Love">
+            <img src="./image/blank.jpg" alt="Blank">
+            <img src="./image/gap.jpg" alt="GAP">
+            <img src="./image/lucky my love.jpg" alt="Lucky My Love">
+            <img src="./image/mate.jpg" alt="Mate">
+            <img src="./image/petrichor.jpg" alt="Petrichor">
+            <img src="./image/pluto.jpg" alt="Pluto">
+            <img src="./image/us.jpg" alt="Us">
+            <img src="./image/reverse 4 you.jpg" alt="Reverse 4 You">
+            <img src="./image/reverse with me.jpg" alt="Reverse with me">
+            <img src="./image/show me love.jpeg" alt="Show me love">
+            <img src="./image/the loyal pin.jpg" alt="The Loyal pin">
+    </div>
+</main>
+ <footer>
+        <p>&#169; 2025 Sapphic - Todos os direitos reservados</p>
+    </footer>
+
+    <script>
+        
+document.addEventListener("DOMContentLoaded", () => {
+    const boxSearch = document.getElementById("box-search");
+    const btnSearch = document.getElementById("btn-search");
+    const btnClose = document.getElementById("btn-close");
+
+    btnSearch.addEventListener("click", () => {
+        boxSearch.classList.add("open");
+        boxSearch.querySelector("input").focus();
+    });
+
+    btnClose.addEventListener("click", () => {
+        boxSearch.classList.remove("open");
+        boxSearch.querySelector("input").value = "";
+    });
+});
+
+    </script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+    const banners = [
+        {
+            title: "The Secret of Us",
+            desc: "Duas mulheres se reencontram após anos, revivendo memórias e descobrindo segredos que podem mudar tudo.",
+            img: "./image/tsoubanner.jpg",
+            link: "#"
+        },
+        {
+            title: "Pluto",
+            desc: "Uma investigação sombria revela segredos sobre a humanidade e a inteligência artificial.",
+            img: "./image/bannerpluto.jpg",
+            link: "#"
+        },
+        {
+            title: "Harmony Secret",
+            desc: "Um romance proibido entre duas almas que desafiam todas as regras.",
+            img: "./image/bannerharmony.jpg",
+            link: "#"
+        },
+
+        {
+            title: "Only You",
+            desc: "Após oito anos separadas, Tawan, uma habilidosa guardacostas, recebe a função de proteger Ayla, uma estrela em ascenção e sua antiga colega de escola.",
+            img: "./image/banneOY.jpg",
+            link: "#"
+        }
+    ];
+
+    let currentIndex = 0;
+    const titleEl = document.getElementById("banner-title");
+    const descEl = document.getElementById("banner-desc");
+    const btnEl = document.getElementById("banner-btn");
+    const bannerSection = document.querySelector(".banner");
+
+    const loadBanner = (index) => {
+        const banner = banners[index];
+        bannerSection.style.backgroundImage = `url(${banner.img})`;
+        titleEl.textContent = banner.title;
+        descEl.textContent = banner.desc;
+        btnEl.onclick = () => window.location.href = banner.link;
+    };
+
+    // Controles
+    document.getElementById("prev").addEventListener("click", () => {
+        currentIndex = (currentIndex - 1 + banners.length) % banners.length;
+        loadBanner(currentIndex);
+    });
+
+    document.getElementById("next").addEventListener("click", () => {
+        currentIndex = (currentIndex + 1) % banners.length;
+        loadBanner(currentIndex);
+    });
+
+    // Auto troca a cada 6s
+    setInterval(() => {
+        currentIndex = (currentIndex + 1) % banners.length;
+        loadBanner(currentIndex);
+    }, 6000);
+
+    loadBanner(currentIndex);
+});
+    </script>
+</body>
+</html>
